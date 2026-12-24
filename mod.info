@@ -1,0 +1,10 @@
+name=PZ Vulkan Framework (0.23.11 Experimental)
+id=PZVulkanFramework
+description=Experimental Vulkan rendering for Windows x64. Full Vulkan frame requires a restart and an output up to 1920x1080. Missing objects and effects are possible.
+versionMin=42.23.0
+versionMax=42.23.0
+require=ZombieBuddy
+zbVersionMin=2.3.4
+zbVersionMax=2.3.4
+javaJarFile=media/java/PZVulkanFramework.jar
+javaPkgName=pzvk.vulkan.entry
