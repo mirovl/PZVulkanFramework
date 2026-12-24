@@ -2,6 +2,9 @@
 
 ## 0.23.11 · Experimental
 
+- Confirm 1080p Full Vulkan world presentation, automatic 1440p native fallback and recovery at 1080p on Windows x64 with a Radeon RX 7900 XTX. Vehicle bodies and the character preview can still be missing.
+- Hide the separate world presenter's idle OpenGL status while Full Frame owns presentation.
+- Document the native shader compiler revision and how to rebuild it from source.
 - Target Project Zomboid 42.23.0 revision `bda9fe80f6` and ZombieBuddy 2.3.4. Check the game revision before registering rendering hooks.
 - Update actor depth selection and the fog depth test for the installed renderer.
 - Allocate Vulkan extension lists outside the LWJGL thread stack.

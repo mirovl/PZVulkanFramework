@@ -4,7 +4,7 @@
 
 PZVulkanFramework is an unofficial client rendering mod for Project Zomboid. It can render supported UI, tiles, models and effects with Vulkan. The optional Full Vulkan frame mode builds a world image on a private Vulkan target and presents it with a separate HUD pass. OpenGL is still required for the game, some resource preparation and fallback.
 
-The current target is **Windows x64, Project Zomboid 42.23.0, revision `bda9fe80f6` (Steam BuildID 27379912), ZombieBuddy 2.3.4**. Other builds are unverified. The loader and offscreen GPU tests passed separately. World presentation, visual correctness and live resizing still need confirmation in this release. There is no measured FPS guarantee.
+The current target is **Windows x64, Project Zomboid 42.23.0, revision `bda9fe80f6` (Steam BuildID 27379912), ZombieBuddy 2.3.4**. Other builds are unverified. On an AMD Radeon RX 7900 XTX, a single-player session reached the menu and displayed the world using Full Vulkan frame at 1920×1080. Resizing the window to 2560×1440 switched presentation to OpenGL. Returning to 1920×1080 restored Vulkan without a restart. Visual coverage is incomplete and no FPS gain has been established.
 
 ## Installation
 
@@ -13,7 +13,7 @@ The current target is **Windows x64, Project Zomboid 42.23.0, revision `bda9fe80
 3. Enable ZombieBuddy and PZ Vulkan Framework in Mods. Review the Java mod approval prompt for the JAR you installed. Restart the game completely.
 4. Start with a separate single-player profile and a window up to 1920×1080. Open **Options → Mods → Vulkan shaders**. Apply changes and restart for settings marked as requiring a restart.
 
-The runtime uses the game's Java 25 and LWJGL 3.4.1 family, a Vulkan-capable GPU and a current Windows driver supporting OpenGL and Vulkan. Shared paths also require compatible external memory and semaphore support on the same adapter. The offscreen test used an AMD Radeon RX 7900 XTX. Linux, macOS, other GPUs and multiplayer have no validation claim here.
+The runtime uses the game's Java 25 and LWJGL 3.4.1 family, a Vulkan-capable GPU and a current Windows driver supporting OpenGL and Vulkan. Shared paths also require compatible external memory and semaphore support on the same adapter. Linux, macOS, other GPUs and multiplayer have no validation claim here.
 
 To uninstall, disable the mod, quit the game and remove only `Zomboid/mods/PZVulkanFramework`. The optional generated cache under `Zomboid/cache/PZVulkanFramework` can be removed with the game closed. Leave shared mod options and ZombieBuddy in place if other mods use them.
 
@@ -57,9 +57,9 @@ The output includes `build/PZVulkanFramework/`, `build/PZVulkanFramework-0.23.11
 * [Shaders](shaders) compile to SPIR-V with shaderc. Stock body atlas programs are read from the local game and checked before use. Changes to a stock shader can disable its adapter.
 * [Lua](lua) provides settings, effects and a scripting API. [Tools](tools) build the mod and [tests](tests) exercise individual contracts. The mod metadata is in [mod.info](mod.info).
 
-Full-frame output is limited to 1920 pixels wide and 1080 pixels high. Above either limit the intended path is native presentation. Returning to a supported size allows Vulkan to resume. A resource failure can suspend the mode until restart. Missing vehicle bodies, model previews, objects, lighting and effects remain possible. A supported frame can omit individual passes.
+Full-frame output is limited to 1920 pixels wide and 1080 pixels high. Exceeding either limit switches presentation to the native renderer. A resource failure can suspend the mode until restart. Buildings and wheels were visible in the tested scene, but some vehicles appeared as wheels without bodies. The character preview was also missing. In-world character rendering still needs visual confirmation. Some objects, lighting and effects may be missing or incorrect.
 
-Avoid combining the mod with other window, framebuffer or rendering replacements. For a black screen or incorrect models, disable Full Vulkan frame and the world renderer, restart, then compare with the mod disabled. For a missing Java backend check the mod directory, game revision, agent, JAR approval and `[PZVulkanFramework]` messages in `console.txt`. A menu or active profile alone does not demonstrate a Vulkan world frame. Look for an increasing Full Frame counter and nonzero chunk and actor counts.
+Avoid combining the mod with other window, framebuffer or rendering replacements. For a black screen or incorrect models, disable Full Vulkan frame and the world renderer, restart, then compare with the mod disabled. For a missing Java backend check the mod directory, game revision, agent, JAR approval and `[PZVulkanFramework]` messages in `console.txt`. Check the FULL FRAME status for `direct Vulkan present` and an increasing frame count. During resolution fallback the status reads `native present` and the Vulkan counter stops. Packet counts alone cannot confirm that a particular model is visible.
 
 ## License
 
