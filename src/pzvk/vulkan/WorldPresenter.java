@@ -873,6 +873,8 @@ public final class WorldPresenter {
 
   public static void hud() {
     if (!FLAG || zombie.characters.IsoPlayer.getInstance() == null) return;
+    // Full Frame reports its own presentation and native fallback counters.
+    if (FullFrameMode.ownsPresentation()) return;
     String body =
         enabled()
             ? "; worldVK="
